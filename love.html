@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  text-align: center;
+  color: white;
+  overflow: hidden;
+  background: black;
+  animation: bgFade 20s infinite alternate;
+}
+
+@keyframes bgFade {
+  0% { background: black; }
+  50% { background: #800000; }
+  100% { background: black; }
+}
+
+.container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  max-width: 600px;
+}
+
+button {
+  padding: 10px 20px;
+  margin: 10px;
+  border: none;
+  background: red;
+  color: white;
+  cursor: pointer;
+  border-radius: 5px;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.heart {
+  position: absolute;
+  animation: floatHearts 8s linear infinite;
+  font-size: 20px;
+  opacity: 0.7;
+}
+
+@keyframes floatHearts {
+  0% { transform: translateY(100vh) rotate(0deg); opacity:0.5; }
+  50% { transform: translateY(50vh) rotate(180deg); opacity:0.8; }
+  100% { transform: translateY(-10vh) rotate(360deg); opacity:0; }
+}
+
+img {
+  max-width: 300px;
+  margin: 15px 0;
+  border-radius: 10px;
+  opacity: 0;
+  transition: opacity 1.5s ease;
+}
+
+.fade-in {
+  opacity: 1 !important;
+}
+
+p, h2 {
+  opacity: 0;
+  transition: opacity 1.5s ease;
+}
+
+.show-text {
+  opacity: 1 !important;
+}
+</style>
+</head>
+<body>
+
+<div class="container" id="content"></div>
+
+<script>
+const content = document.getElementById("content");
+
+/* Floating hearts background */
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  const heartTypes = ["💕","💗"];
+  heart.innerHTML = heartTypes[Math.floor(Math.random()*heartTypes.length)];
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = 15 + Math.random()*25 + "px";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 8000);
+}
+setInterval(createHeart, 700);
+
+/* Insert your image filenames here */
+const images = ["first_pic.jpeg","second_pic.jpeg"]; // update filenames to match your images
+
+/* Fade-in helper */
+function fadeElement(el){
+  setTimeout(() => el.classList.add("fade-in"), 100);
+  setTimeout(() => el.classList.add("show-text"), 600);
+}
+
+let step = 0;
+
+function nextStep(){
+  step++;
+
+  if(step === 1){
+    content.innerHTML = `<h2>These are for you 💌</h2>
+                         <img id="pic1" src="${images[0]}" alt="First Pic">
+                         <button onclick="nextStep()">Continue</button>`;
+    fadeElement(document.getElementById("pic1"));
+    fadeElement(content.querySelector("h2"));
+  }
+  else if(step === 2){
+    content.innerHTML = `<p>This is my favorite pic together 💌</p>
+                         <img id="pic2" src="${images[1]}" alt="Second Pic">
+                         <button onclick="nextStep()">Continue</button>`;
+    fadeElement(document.getElementById("pic2"));
+    fadeElement(content.querySelector("p"));
+  }
+  else if(step === 3){
+    content.innerHTML = `<p>I'm still looking forward to take more cute pictures with you ❤️</p>
+                         <button onclick="nextStep()">Continue</button>`;
+    fadeElement(content.querySelector("p"));
+  }
+  else if(step === 4){
+    content.innerHTML = `<p>I know it's been a tough week. You are probably stressing about your academics.</p>
+                         <p>I want you to know that you're a strong woman. And you've got this ❤️</p>
+                         <button onclick="nextStep()">Continue</button>`;
+    content.querySelectorAll("p").forEach(p => fadeElement(p));
+  }
+  else if(step === 5){
+    content.innerHTML = `<p>You crossed my mind a couple of times today.</p>
+                         <p>Well… specifically your smile. It's cute. I like your dentition.</p>
+                         <p>Kungenze nga realize ukuthi I still wanna see that smile again.</p>
+                         <p>Not a few times and not a couple of times either… but more often.</p>
+                         <p>And I wanna be the reason for it ❤️</p>
+                         <button onclick="nextStep()">Continue</button>`;
+    content.querySelectorAll("p").forEach(p => fadeElement(p));
+  }
+  else if(step === 6){
+    content.innerHTML = `<p>Capture that smile and send it to me if this made you smile 😊</p>
+                         <button onclick="nextStep()">Continue</button>`;
+    fadeElement(content.querySelector("p"));
+  }
+  else if(step === 7){
+    content.innerHTML = `<p>Will you be my girlfriend?</p>
+                         <button id="yesBtn" onclick="nextStep()">Yes</button>
+                         <button id="noBtn">No</button>`;
+    fadeElement(content.querySelector("p"));
+
+    const noBtn = document.getElementById("noBtn");
+    let attempt = 0;
+    noBtn.addEventListener('mouseover', () => {
+      attempt++;
+      if(attempt < 5){
+        const x = Math.random() * 80 - 40;
+        const y = Math.random() * 40 - 20;
+        noBtn.style.transform = `translate(${x}px, ${y}px)`;
+      } else {
+        noBtn.style.transition = "all 1s ease";
+        noBtn.style.opacity = 0;
+        noBtn.style.pointerEvents = "none";
+      }
+    });
+  }
+  else if(step === 8){
+    content.innerHTML = `<h2 style="font-size:32px; color:red; text-shadow: 0 0 15px red, 0 0 30px #ff4d4d;">Qoma mama nali isoka ❤️</h2>`;
+    fadeElement(content.querySelector("h2"));
+  }
+}
+
+/* Start immediately */
+window.onload = () => nextStep();
+
+</script>
+</body>
+</html>
